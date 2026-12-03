@@ -26,6 +26,12 @@ This is a **code-only repository**. It contains the interface, data builders, im
 
 The omission is deliberate: each lexical source has its own provenance, version, and redistribution terms. Obtain permitted source data yourself, place it under a machine-local data root, and build `dist/data/` locally. See [DATA_INSTALLATION.md](DATA_INSTALLATION.md).
 
+## Choose a starting point
+
+- [Desktop shell](desktop/README.md): Open the interface locally and see what a clean code-only launch looks like.
+- [Data mount](dist/data/README.md): Identify the files the browser reads and diagnose missing or unfinished data.
+- [Data installation](DATA_INSTALLATION.md): Build from permitted local sources.
+
 ## Download
 
 Download [Lexicon Atlas v0.1.4 — code only](https://github.com/dastardlyrat/lexicon-atlas/releases/download/v0.1.4/lexicon-atlas-v0.1.4-code-only.zip). The release ZIP contains the browser application, deterministic finalizer, validator, synthetic tests, local builders, adapters, desktop scaffold, and documentation.
@@ -102,7 +108,7 @@ After installing data as described in [DATA_INSTALLATION.md](DATA_INSTALLATION.m
 python build_data.py
 python finalize_data.py
 python validate_build.py
-python -m http.server 8000 --directory dist
+python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
 Then open `http://127.0.0.1:8000/`.
